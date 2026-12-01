@@ -1,0 +1,6 @@
+model,val_MAE,val_RMSE,test_MAE,test_RMSE,test_sMAPE_pct,test_WAPE_pct,inference_ms_total,PI_80_coverage_pct,PI_90_coverage_pct
+PyTorch LSTM,4180.16,5731.62,3472.66,5546.69,1.74,1.64,38.43,86.91,94.47
+LightGBM,4516.24,6084.9,4156.12,6444.5,2.06,1.96,39.08,84.19,91.89
+XGBoost,4531.04,6155.68,4179.88,6527.87,2.07,1.97,4.94,83.51,92.16
+Ridge Regression,7011.16,9589.26,6713.33,10549.98,3.4,3.16,0.24,86.23,92.98
+Seasonal Naive (168h),14470.2,20751.83,12682.55,21144.04,5.58,5.98,0.1,,

@@ -1,0 +1,4 @@
+method,precision,recall,f1,pr_auc,flagged_count
+Robust MAD Z-Score (>3.5),0.5529,1.0,0.7121,0.9603,85
+PyTorch Autoencoder,0.4312,1.0,0.6026,0.9237,109
+Isolation Forest,0.4234,1.0,0.5949,0.7802,111

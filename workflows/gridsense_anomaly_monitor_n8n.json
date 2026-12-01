@@ -1,0 +1,98 @@
+{
+  "name": "GridSense AI — Scheduled Forecast & Anomaly Alert Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 1 }]
+        }
+      },
+      "id": "schedule-trigger-1",
+      "name": "Hourly Grid Check Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": { "inputSource": "passthrough" },
+      "id": "manual-exec-0",
+      "name": "When Executed via CLI or Subworkflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [220, 480]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{$env.GRIDSENSE_API_URL || 'http://host.docker.internal:8001'}}/anomalies/recent?limit=10",
+        "options": { "timeout": 10000 }
+      },
+      "id": "http-anomalies-2",
+      "name": "Fetch Recent Grid Anomalies",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{$json.total_flagged_in_holdout}}",
+              "operation": "larger",
+              "value2": 0
+            }
+          ]
+        }
+      },
+      "id": "if-anomaly-3",
+      "name": "Significant Anomalies Found?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst latest = (data.records || []).slice(-3);\nreturn [{\n  json: {\n    report_title: 'GridSense AI Anomaly Summary',\n    total_flagged: data.total_flagged_in_holdout,\n    latest_samples: latest,\n    disclaimer: 'Statistical MAD alerts require meter verification before fault classification.',\n    approval_required_for_external_notify: true\n  }\n}];"
+      },
+      "id": "format-report-4",
+      "name": "Build Structured Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [940, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.APPROVED_WEBHOOK_URL || 'http://localhost:5678/webhook-test/gridsense-dryrun'}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}"
+      },
+      "id": "dryrun-notify-5",
+      "name": "Optional Approved Notification (Dry-Run Webhook)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1180, 220],
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Hourly Grid Check Trigger": {
+      "main": [[{ "node": "Fetch Recent Grid Anomalies", "type": "main", "index": 0 }]]
+    },
+    "When Executed via CLI or Subworkflow": {
+      "main": [[{ "node": "Fetch Recent Grid Anomalies", "type": "main", "index": 0 }]]
+    },
+    "Fetch Recent Grid Anomalies": {
+      "main": [[{ "node": "Significant Anomalies Found?", "type": "main", "index": 0 }]]
+    },
+    "Significant Anomalies Found?": {
+      "main": [[{ "node": "Build Structured Report", "type": "main", "index": 0 }], []]
+    },
+    "Build Structured Report": {
+      "main": [[{ "node": "Optional Approved Notification (Dry-Run Webhook)", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}
