@@ -96,7 +96,7 @@ tabs = st.tabs(
 with tabs[0]:
     st.subheader("Hourly Load Forecast vs Actuals (with 90% Conformal Prediction Interval)")
     fig = go.Figure()
-    fig.add_trace(go.Scatter(x=filt["timestamp"], y=filt["total_grid_kwh"], name="Actual Load (kWh)", line=dict(color="#111111")))
+    fig.add_trace(go.Scatter(x=filt["timestamp"], y=filt["total_grid_kwh"], name="Actual Load (kWh)", line=dict(color="#E76F51")))
     fig.add_trace(go.Scatter(x=filt["timestamp"], y=filt["best_pred_kwh"], name="Best Tree Forecast", line=dict(color="#0074B8", dash="dash")))
     fig.add_trace(go.Scatter(x=filt["timestamp"], y=filt["pi90_upper"], name="90% PI Upper", line=dict(width=0), showlegend=False))
     fig.add_trace(

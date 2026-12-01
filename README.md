@@ -1,5 +1,10 @@
 # GridSense AI — Intelligent Energy Forecasting & Anomaly Detection
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit%20App-0074B8?style=for-the-badge)](https://gridsense-ai-energy-intelligence-vdkxh9b2nztnro6rbdegtv.streamlit.app/)
+
+- **Live Public Demo:** [https://gridsense-ai-energy-intelligence-vdkxh9b2nztnro6rbdegtv.streamlit.app/](https://gridsense-ai-energy-intelligence-vdkxh9b2nztnro6rbdegtv.streamlit.app/)
+- **Source Repository:** [https://github.com/Kushme-1113/gridsense-ai-energy-intelligence](https://github.com/Kushme-1113/gridsense-ai-energy-intelligence)
+
 > Multi-horizon electrical load forecasting (PyTorch LSTM + LightGBM + XGBoost + Ridge + Conformal Prediction Intervals), SHAP explainability, SQL/DuckDB analytics, FastAPI serving, and n8n monitoring on UCI ElectricityLoadDiagrams20112014 (CC BY 4.0).
 
 ## Key Verified Results (Holdout Q4 2014: `2014-10-01` to `2014-12-31`, `n = 2,208` hours)
